@@ -59,6 +59,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <head>
+        <meta
+          name="google-site-verification"
+          content="oTFy51HrtVRxUPB8kfpuJFMPWsEjZncO0Xk5oqWN_CY"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
