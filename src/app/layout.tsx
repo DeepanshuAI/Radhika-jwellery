@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { WhatsAppFAB } from '@/components/WhatsAppFAB';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import NextTopLoader from 'nextjs-toploader';
+import { absoluteUrl, pageMetadata, safeJsonLd, siteOrigin } from '@/lib/site-config';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -22,33 +23,24 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  ...pageMetadata({
+    title: 'Gold, Bridal & Diamond Jewellery Collections',
+    description:
+      'Explore jewellery collections from Radhika Jewellery. Browse rings, earrings, necklaces and bridal designs, then enquire about a piece on WhatsApp.',
+    path: '/',
+  }),
+  metadataBase: siteOrigin,
   title: {
-    default: 'Radhika Jewellery — Timeless Jewellery. Modern Elegance. | Kurukshetra',
+    default: 'Gold, Bridal & Diamond Jewellery Collections',
     template: '%s | Radhika Jewellery',
   },
-  description:
-    'Discover exquisite gold, diamond and bridal jewellery at Radhika Jewellery, Kurukshetra. Visit our showroom at Sector 7 or enquire on WhatsApp for a personal jewellery consultation.',
-  keywords: [
-    'jewellery shop in Kurukshetra',
-    'jewellers in Kurukshetra',
-    'gold jewellery shop Kurukshetra',
-    'bridal jewellery Kurukshetra',
-    'diamond jewellery Kurukshetra',
-    'gold jewellery Sector 7 Kurukshetra',
-    'Radhika Jewellery',
-  ],
-  openGraph: {
-    title: 'Radhika Jewellery — Timeless Jewellery. Modern Elegance.',
-    description:
-      'Discover exquisite gold, diamond and bridal jewellery at Radhika Jewellery, Kurukshetra.',
-    type: 'website',
-    locale: 'en_IN',
-    siteName: 'Radhika Jewellery',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Radhika Jewellery',
+  ...(absoluteUrl('/') ? { url: absoluteUrl('/') } : {}),
 };
 
 export default function RootLayout({
@@ -65,25 +57,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'JewelryStore',
-              name: 'Radhika Jewellery',
-              description:
-                'Discover exquisite gold, diamond and bridal jewellery at Radhika Jewellery, Kurukshetra.',
-              telephone: '+91 98960 07477',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'Shop No. 21–22, Market Rd, Urban Estate, Sector 7',
-                addressLocality: 'Kurukshetra',
-                addressRegion: 'Haryana',
-                postalCode: '136118',
-                addressCountry: 'IN',
-              },
-              priceRange: '₹₹₹',
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationSchema) }}
         />
       </head>
       <body className="antialiased">

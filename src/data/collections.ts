@@ -45,15 +45,6 @@ export const collections: Collection[] = [
     image: '/images/products/earring-1.jpg',
     featured: true,
   },
-  {
-    id: 'couple',
-    name: 'Couple Collection',
-    slug: 'couple',
-    tagline: 'Together in Gold',
-    description: 'Matching rings, bracelets and chains for couples.',
-    image: '/images/products/ring-1.jpg',
-    featured: false,
-  },
 ];
 
 export function getCollectionBySlug(slug: string): Collection | undefined {

@@ -12,7 +12,7 @@ export const categories: Category[] = [
     id: 'rings',
     name: 'Rings',
     slug: 'rings',
-    description: 'From everyday elegance to statement designs, find rings crafted for every occasion.',
+    description: 'Explore ring designs for everyday wear, celebrations and special occasions.',
     image: '/images/categories/rings.jpg',
     featured: true,
   },
@@ -70,14 +70,6 @@ export const categories: Category[] = [
     slug: 'mens',
     description: 'Rings, chains and bracelets designed for men.',
     image: '/images/categories/chains.jpg',
-    featured: false,
-  },
-  {
-    id: 'kids',
-    name: 'Kids',
-    slug: 'kids',
-    description: 'Delicate jewellery designed for children.',
-    image: '/images/products/ring-1.jpg',
     featured: false,
   },
 ];

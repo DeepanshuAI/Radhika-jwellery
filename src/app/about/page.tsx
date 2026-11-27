@@ -23,7 +23,7 @@ export default function AboutPage() {
           transition={{ duration: 1 }}
           className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
         >
-          Our Heritage
+          About Radhika Jewellery
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -31,7 +31,7 @@ export default function AboutPage() {
           transition={{ duration: 1, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
           className="font-[family-name:var(--font-display)] text-[var(--color-obsidian)] text-5xl md:text-7xl lg:text-8xl leading-[1.1] max-w-4xl mx-auto"
         >
-          A name passed from <span className="italic text-[var(--color-champagne-dark)]">one generation</span> to another.
+          Jewellery for <span className="italic text-[var(--color-champagne-dark)]">life&apos;s moments.</span>
         </motion.h1>
       </section>
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
             className="lg:col-span-8 relative aspect-[4/3] overflow-hidden bg-[var(--color-charcoal)]"
           >
             {/* Main large image */}
-            <Image src="/images/products/bangle-1.jpg" alt="Radhika Jewellery Heritage" fill className="object-cover sepia-[.2] contrast-[1.1]" sizes="(max-width: 1024px) 100vw, 66vw" />
+            <Image src="/images/products/bangle-1.jpg" alt="Gold bangle detail" fill className="object-cover sepia-[.2] contrast-[1.1]" sizes="(max-width: 1024px) 100vw, 66vw" />
           </motion.div>
           
           <motion.div 
@@ -57,7 +57,7 @@ export default function AboutPage() {
             className="lg:col-span-4 lg:mt-32 relative aspect-[3/4] overflow-hidden bg-[var(--color-surface-alt)]"
           >
             {/* Secondary image overlapping slightly on desktop if positioned right */}
-            <Image src="/images/products/ring-1.jpg" alt="Craftsmanship" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 33vw" />
+            <Image src="/images/products/ring-1.jpg" alt="Gold ring detail" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 33vw" />
           </motion.div>
         </div>
       </section>
@@ -72,10 +72,10 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-6 text-[var(--color-muted)] font-light leading-relaxed">
                 <p>
-                  We believe that jewellery is the most intimate form of art. It rests against your skin, accompanies you through your days, and eventually becomes a physical vessel for your memories.
+                  Jewellery is a personal choice shaped by style, occasion and the memories attached to it.
                 </p>
                 <p>
-                  At Radhika Jewellery, we don&apos;t just curate pieces; we curate trust. Every piece in our collection is selected with the precise care and attention that your life&apos;s most meaningful moments deserve.
+                  Explore the current collection and contact Radhika Jewellery with questions about a design, its specifications or availability.
                 </p>
               </div>
             </motion.div>
@@ -96,10 +96,10 @@ export default function AboutPage() {
             The Showroom
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl leading-[1.3] mb-10">
-            A personal, unhurried experience in the heart of Kurukshetra.
+            Visit the Radhika Jewellery showroom in Kurukshetra.
           </h2>
           <p className="text-[var(--color-neutral)] font-light leading-relaxed max-w-xl mx-auto opacity-80 mb-12">
-            Located in Sector 7, our showroom is designed to be a sanctuary of elegance. Whether you&apos;re selecting an everyday signature piece or preparing for the most important day of your life, we guide you with patience, expertise, and absolute care.
+            Find the store address, opening hours and contact options on the store page before planning your visit.
           </p>
           <Link href="/store" className="inline-block border-b border-[var(--color-champagne)] pb-1 text-xs tracking-[0.15em] uppercase text-[var(--color-champagne)] hover:text-white hover:border-white transition-colors">
             Plan Your Visit
@@ -112,9 +112,9 @@ export default function AboutPage() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid md:grid-cols-3 gap-16 lg:gap-24">
             {[
-              { title: 'Craftsmanship', desc: 'Every piece is evaluated for its uncompromising quality, detail, and lasting structural integrity.' },
-              { title: 'Trust', desc: 'We build enduring relationships. Your confidence is the foundation of our entire legacy.' },
-              { title: 'Dedication', desc: 'From the first consultation to lifelong care, our team stands behind every piece you take home.' },
+              { title: 'Product details', desc: 'Ask about the materials, purity, weight and stone details for the piece you are considering.' },
+              { title: 'Personal enquiries', desc: 'Contact the team by WhatsApp or phone to ask about a design and its current availability.' },
+              { title: 'Plan a visit', desc: 'Check the store page for the current address, opening hours and directions.' },
             ].map((item, i) => (
               <motion.div key={item.title} {...fadeUp} transition={{ duration: 1, delay: i * 0.2 }} className="text-center md:text-left">
                 <span className="text-2xl text-[var(--color-champagne)] mb-4 block font-[family-name:var(--font-display)]">0{i+1}.</span>

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { MapPin, MessageCircle } from 'lucide-react';
-import { storeInfo, getWhatsAppUrl, getCallUrl } from '@/data/store-info';
+import { storeInfo, getWhatsAppUrl, getCallUrl, getDirectionsUrl } from '@/data/store-info';
 import { trackDirectionsClick, trackWhatsAppClick } from '@/lib/analytics';
 
 const fadeUp = {
@@ -16,16 +16,16 @@ export default function StorePage() {
   return (
     <div className="bg-[var(--color-ivory)] min-h-screen pt-20 lg:pt-32 pb-24">
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
             className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
           >
             Kurukshetra Showroom
           </motion.p>
-          <motion.h1 
+          <motion.h1
             {...fadeUp}
             className="font-[family-name:var(--font-display)] text-5xl md:text-6xl lg:text-7xl text-[var(--color-obsidian)] leading-[1.1] mb-8"
           >
@@ -34,18 +34,18 @@ export default function StorePage() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-0 shadow-sm overflow-hidden bg-[var(--color-surface)]">
-          
+
           {/* LEFT: Atmospheric Image */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
             className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:h-[700px]"
           >
-            <Image 
-              src="/images/hero/hero-main.jpg" 
-              alt="Radhika Jewellery Showroom" 
-              fill 
+            <Image
+              src="/images/hero/hero-main.jpg"
+              alt="Jewellery featured by Radhika Jewellery"
+              fill
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent lg:bg-none" />
@@ -53,7 +53,7 @@ export default function StorePage() {
 
           {/* RIGHT: Store Details */}
           <div className="lg:col-span-5 p-12 lg:p-20 flex flex-col justify-center bg-[var(--color-obsidian)] text-[var(--color-ivory)]">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
@@ -83,7 +83,7 @@ export default function StorePage() {
 
               <div className="pt-8 border-t border-white/20 flex flex-col sm:flex-row gap-6">
                 <a
-                  href={storeInfo.maps.directionsUrl}
+                  href={getDirectionsUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectionsClick()}
@@ -105,8 +105,8 @@ export default function StorePage() {
           </div>
         </div>
 
-        {/* Map Section (Optional but requested to be accessible, just less dominant) */}
-        <motion.div 
+        {/* Address search avoids displaying an unverified map pin. */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -114,18 +114,13 @@ export default function StorePage() {
           className="mt-32 max-w-4xl mx-auto"
         >
           <h3 className="text-center font-[family-name:var(--font-display)] text-3xl text-[var(--color-obsidian)] mb-8">Find Us</h3>
-          <div className="relative aspect-[21/9] bg-[var(--color-surface-alt)] overflow-hidden">
-            <iframe
-              src={storeInfo.maps.embedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: 'grayscale(100%) contrast(1.1)' }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Radhika Jewellery Location"
-              className="absolute inset-0"
-            />
+          <div className="bg-[var(--color-surface)] px-8 py-10 text-center">
+            <p className="mx-auto max-w-xl font-light leading-relaxed text-[var(--color-muted)]">
+              {storeInfo.address.full}
+            </p>
+            <a href={getDirectionsUrl()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block border-b border-[var(--color-obsidian)] pb-1 text-xs uppercase tracking-[0.12em] text-[var(--color-obsidian)]">
+              Search this address on Google Maps
+            </a>
           </div>
         </motion.div>
 

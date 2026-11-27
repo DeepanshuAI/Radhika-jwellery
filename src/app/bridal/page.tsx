@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 import { getProductsByCollection } from '@/data/products';
+import { getWhatsAppUrl } from '@/data/store-info';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -98,7 +99,7 @@ export default function BridalPage() {
                 transition={{ duration: 1, delay: 0.2 }}
                 className="relative bg-[var(--color-charcoal)] overflow-hidden flex flex-col justify-center p-12 lg:p-16"
               >
-                <h3 className="font-[family-name:var(--font-display)] text-4xl mb-6 text-[var(--color-champagne-light)]">Heritage Meets Contemporary</h3>
+                <h3 className="font-[family-name:var(--font-display)] text-4xl mb-6 text-[var(--color-champagne-light)]">Traditional Details, Contemporary Styling</h3>
                 <p className="text-[var(--color-neutral)] font-light opacity-80 leading-relaxed">
                   We blend centuries-old Indian craftsmanship with modern sensibilities, ensuring your bridal jewellery feels both timeless and uniquely yours.
                 </p>
@@ -137,7 +138,7 @@ export default function BridalPage() {
                 transition={{ duration: 0.8, delay: i * 0.1 }}
                 className="group"
               >
-                <Link href={`/shop/${product.slug}`} className="block">
+                <Link href={`/jewellery/${product.slug}`} className="block">
                   <div className="relative aspect-[3/4] overflow-hidden bg-[var(--color-surface-alt)] mb-6">
                     <Image 
                       src={product.images[0]} 
@@ -167,13 +168,13 @@ export default function BridalPage() {
             Let us help you curate your perfect bridal trousseau.
           </h2>
           <p className="text-[var(--color-neutral)] font-light opacity-80 leading-relaxed mb-12">
-            Visit our Kurukshetra showroom for an exclusive, unhurried bridal consultation where our experts will guide you through our collections.
+            Contact us to ask about bridal designs, product details and arranging a visit to the Kurukshetra showroom.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-8">
             <Link href="/appointment" className="group flex items-center justify-center gap-3 text-xs tracking-[0.15em] uppercase text-[var(--color-ivory)] border-b border-[var(--color-ivory)] pb-2 hover:text-[var(--color-champagne)] hover:border-[var(--color-champagne)] transition-colors">
               Book Consultation
             </Link>
-            <a href="https://wa.me/919896007477?text=Hello%20Radhika%20Jewellery%2C%20I%27m%20looking%20for%20bridal%20jewellery." target="_blank" rel="noopener noreferrer" className="group flex items-center justify-center gap-3 text-xs tracking-[0.15em] uppercase text-[var(--color-champagne)] border-b border-[var(--color-champagne)] pb-2 hover:text-white hover:border-white transition-colors">
+            <a href={getWhatsAppUrl("Hello Radhika Jewellery, I'm looking for bridal jewellery.")} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-center gap-3 text-xs tracking-[0.15em] uppercase text-[var(--color-champagne)] border-b border-[var(--color-champagne)] pb-2 hover:text-white hover:border-white transition-colors">
               WhatsApp Concierge
             </a>
           </div>

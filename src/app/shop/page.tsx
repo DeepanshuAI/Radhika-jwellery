@@ -7,7 +7,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { products } from '@/data/products';
 import { categories } from '@/data/categories';
 
-const materials = ['Gold', 'Diamond', 'Silver', 'Gemstone'];
+const materials = ['Gold', 'Diamond'];
 const styles = ['Traditional', 'Contemporary', 'Minimal', 'Bridal', 'Statement', 'Everyday'];
 
 const fadeUp = {

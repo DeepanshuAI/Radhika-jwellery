@@ -6,10 +6,13 @@ import Link from 'next/link';
 import { Heart, MessageCircle, Calendar, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getProductBySlug, getFeaturedProducts } from '@/data/products';
+import { getCategoryBySlug } from '@/data/categories';
 import { getProductWhatsAppUrl } from '@/data/store-info';
 import { useWishlist } from '@/hooks/useWishlist';
 import { trackWhatsAppClick, trackWishlistAdd } from '@/lib/analytics';
 import { ProductCard } from '@/components/ProductCard';
+import { getBreadcrumbSchema, getProductSchema } from '@/lib/structured-data';
+import { safeJsonLd } from '@/lib/site-config';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -39,16 +42,28 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
   const isWished = isInWishlist(product.id);
   const relatedProducts = getFeaturedProducts().filter((p) => p.id !== product.id).slice(0, 3);
+  const category = getCategoryBySlug(product.category);
+  const categoryHref = product.category === 'bridal' ? '/bridal' : `/shop/${product.category}`;
+  const categoryName = category?.name ?? product.category;
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Shop', url: '/shop' },
+    { name: categoryName, url: categoryHref },
+    { name: product.name, url: `/jewellery/${product.slug}` },
+  ]);
+  const productSchema = getProductSchema(product);
 
   return (
     <div className="bg-[var(--color-ivory)] min-h-screen pt-24 lg:pt-32 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(productSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
       {/* Breadcrumb */}
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 py-6">
         <nav className="flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase text-[var(--color-muted)]">
           <Link href="/shop" className="hover:text-[var(--color-obsidian)] transition-colors">Collection</Link>
           <span className="w-4 border-b border-[var(--color-muted)]"></span>
-          <Link href={`/shop`} className="hover:text-[var(--color-obsidian)] transition-colors">
-            {product.category === 'mens' ? "Men's" : product.category}
+          <Link href={categoryHref} className="hover:text-[var(--color-obsidian)] transition-colors">
+            {categoryName}
           </Link>
           <span className="w-4 border-b border-[var(--color-muted)]"></span>
           <span className="text-[var(--color-obsidian)]">{product.name}</span>
@@ -123,7 +138,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   { label: 'Purity', value: product.purity },
                   { label: 'Weight', value: product.weight },
                   { label: 'Stone', value: product.gemstone },
-                  { label: 'Identifier', value: product.sku },
                 ].map((attr) => (
                   <li key={attr.label} className="flex justify-between items-center text-sm font-light">
                     <span className="text-[var(--color-muted)]">{attr.label}</span>
@@ -167,7 +181,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
             {/* Subtle Location Hint */}
             <div className="mt-12 flex items-center gap-3 text-[10px] tracking-[0.1em] uppercase text-[var(--color-muted)]">
-              <MapPin size={12} /> Available at Kurukshetra Showroom
+              <MapPin size={12} /> Ask about in-store availability
             </div>
             
           </motion.div>

@@ -43,7 +43,7 @@ export default function CollectionsPage() {
               transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
               className="group"
             >
-              <Link href={`/collections/${col.slug}`} className="grid lg:grid-cols-2 gap-8 lg:gap-0 items-center">
+              <Link href={col.slug === 'bridal' ? '/bridal' : `/collections/${col.slug}`} className="grid lg:grid-cols-2 gap-8 lg:gap-0 items-center">
                 
                 {/* Image Side */}
                 <div className={`relative overflow-hidden bg-[var(--color-surface-alt)] ${i % 2 === 0 ? 'lg:order-1' : 'lg:order-2'} aspect-[4/3] lg:aspect-[16/10]`}>

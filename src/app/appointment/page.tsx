@@ -27,21 +27,21 @@ export default function AppointmentPage() {
     <div className="bg-[var(--color-ivory)] min-h-screen pt-20 lg:pt-32 pb-24">
       <div className="max-w-[1600px] mx-auto px-0 md:px-10 lg:px-16">
         <div className="grid lg:grid-cols-2 lg:min-h-[80vh] items-stretch bg-[var(--color-surface)] shadow-sm">
-          
+
           {/* LEFT: Brand Message & Image */}
           <div className="relative p-12 lg:p-24 flex flex-col justify-center overflow-hidden bg-[var(--color-charcoal)]">
             <div className="absolute inset-0">
-              <Image 
-                src="/images/hero/hero-main.jpg" 
-                alt="Radhika Jewellery Consultation" 
-                fill 
+              <Image
+                src="/images/hero/hero-main.jpg"
+                alt="Jewellery featured by Radhika Jewellery"
+                fill
                 className="object-cover opacity-50"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-obsidian)]/90 to-[var(--color-obsidian)]/40" />
             </div>
-            
+
             <div className="relative z-10 text-white">
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
@@ -49,24 +49,24 @@ export default function AppointmentPage() {
               >
                 Private Consultation
               </motion.p>
-              <motion.h1 
+              <motion.h1
                 {...fadeUp}
                 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl lg:text-7xl leading-[1.1] mb-8"
               >
                 Your Jewellery.<br/>
                 <span className="italic text-[var(--color-champagne-light)]">Your Moment.</span>
               </motion.h1>
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2 }}
                 className="space-y-6 text-white/80 font-light leading-relaxed max-w-md"
               >
                 <p>
-                  Some pieces require time, conversation, and an expert eye. Reserve a dedicated session with our specialists to explore our collections or design something entirely bespoke.
+                  Contact Radhika Jewellery to ask about a consultation, explore the current collections or discuss a design.
                 </p>
                 <p>
-                  Experience the exceptional in our unhurried, private viewing spaces at our Kurukshetra showroom.
+                  The showroom address and current opening hours are listed on the store page. Please contact the team to confirm visit arrangements.
                 </p>
               </motion.div>
             </div>
@@ -99,59 +99,59 @@ export default function AppointmentPage() {
                 >
                   <div className="space-y-6">
                     <div>
-                      <input 
-                        type="text" 
-                        required 
-                        placeholder="Full Name" 
-                        value={formData.name} 
+                      <input
+                        type="text"
+                        required
+                        placeholder="Full Name"
+                        value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light" 
+                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light"
                       />
                     </div>
                     <div>
-                      <input 
-                        type="tel" 
-                        required 
-                        placeholder="Phone Number" 
-                        value={formData.phone} 
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Phone Number"
+                        value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light" 
+                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light"
                       />
                     </div>
                     <div>
-                      <input 
-                        type="email" 
-                        placeholder="Email Address (Optional)" 
-                        value={formData.email} 
+                      <input
+                        type="email"
+                        placeholder="Email Address (Optional)"
+                        value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light" 
+                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light"
                       />
                     </div>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                       <div className="relative">
                         <label className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Date</label>
-                        <input 
-                          type="date" 
-                          value={formData.date} 
+                        <input
+                          type="date"
+                          value={formData.date}
                           onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                          className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none" 
+                          className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none"
                         />
                       </div>
                       <div className="relative">
                         <label className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Time</label>
-                        <input 
-                          type="time" 
-                          value={formData.time} 
+                        <input
+                          type="time"
+                          value={formData.time}
                           onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                          className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none" 
+                          className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none"
                         />
                       </div>
                     </div>
-                    
+
                     <div className="relative pt-4">
-                      <select 
-                        value={formData.jewelleryType} 
+                      <select
+                        value={formData.jewelleryType}
                         onChange={(e) => setFormData({ ...formData, jewelleryType: e.target.value })}
                         className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors appearance-none font-light"
                       >
@@ -164,18 +164,18 @@ export default function AppointmentPage() {
                         <option value="other">Other</option>
                       </select>
                     </div>
-                    
+
                     <div>
-                      <textarea 
-                        rows={3} 
-                        placeholder="Please share any specific details or pieces you are interested in..." 
-                        value={formData.message} 
+                      <textarea
+                        rows={3}
+                        placeholder="Please share any specific details or pieces you are interested in..."
+                        value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors resize-none placeholder:text-[var(--color-muted)] font-light" 
+                        className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors resize-none placeholder:text-[var(--color-muted)] font-light"
                       />
                     </div>
                   </div>
-                  
+
                   <button type="submit" className="w-full bg-[var(--color-obsidian)] text-white py-4 text-xs tracking-[0.15em] uppercase hover:bg-[var(--color-champagne-dark)] transition-colors duration-500">
                     Request Appointment
                   </button>
@@ -183,7 +183,7 @@ export default function AppointmentPage() {
               )}
             </div>
           </div>
-          
+
         </div>
       </div>
     </div>

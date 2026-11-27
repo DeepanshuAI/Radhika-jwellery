@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { storeInfo, getWhatsAppUrl, getCallUrl } from '@/data/store-info';
+import { storeInfo, getWhatsAppUrl, getCallUrl, getDirectionsUrl } from '@/data/store-info';
 
 export function Footer() {
   return (
@@ -46,7 +46,8 @@ export function Footer() {
               {[
                 { label: 'Bridal Collection', href: '/bridal' },
                 { label: 'Signature Collections', href: '/collections' },
-                { label: 'Our Heritage', href: '/about' },
+                { label: 'Jewellery Buying Guides', href: '/guides' },
+                { label: 'About Radhika Jewellery', href: '/about' },
                 { label: 'Book Consultation', href: '/appointment' },
                 { label: 'Visit Showroom', href: '/store' },
               ].map((item) => (
@@ -75,11 +76,6 @@ export function Footer() {
                   Call {storeInfo.phone}
                 </a>
               </li>
-              <li>
-                <a href="mailto:info@radhikajewellery.com" className="text-sm font-light tracking-[0.05em] text-[var(--color-neutral)] hover:text-white transition-colors">
-                  info@radhikajewellery.com
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -95,7 +91,7 @@ export function Footer() {
               Mon – Sat: {storeInfo.hours.weekdays}<br/>
               Sunday: {storeInfo.hours.sunday}
             </p>
-            <a href={storeInfo.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-block border-b border-[var(--color-champagne)] pb-1 text-xs tracking-[0.15em] uppercase text-[var(--color-ivory)] hover:text-[var(--color-champagne)] transition-colors">
+            <a href={getDirectionsUrl()} target="_blank" rel="noopener noreferrer" className="inline-block border-b border-[var(--color-champagne)] pb-1 text-xs tracking-[0.15em] uppercase text-[var(--color-ivory)] hover:text-[var(--color-champagne)] transition-colors">
               Get Directions
             </a>
           </div>
@@ -106,14 +102,6 @@ export function Footer() {
           <p className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-neutral)]/50">
             © {new Date().getFullYear()} Radhika Jewellery. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            <Link href="/privacy" className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-neutral)]/50 hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-neutral)]/50 hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { MapPin, Phone, MessageCircle, Calendar } from 'lucide-react';
-import { storeInfo, getWhatsAppUrl, getCallUrl } from '@/data/store-info';
+import { storeInfo, getWhatsAppUrl, getCallUrl, getDirectionsUrl } from '@/data/store-info';
 import { trackDirectionsClick, trackCallClick, trackWhatsAppClick } from '@/lib/analytics';
 import Link from 'next/link';
 
@@ -28,7 +28,7 @@ export default function ContactPage() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}
             className="text-[var(--color-muted)] font-light mt-6 max-w-lg mx-auto"
           >
-            Whether you wish to enquire about a specific piece or arrange a private viewing, our concierge is here to assist you.
+            Contact Radhika Jewellery to ask about a specific piece, store details or visit arrangements.
           </motion.p>
         </div>
 
@@ -59,16 +59,16 @@ export default function ContactPage() {
               title: 'Boutique',
               desc: 'Sector 7, Kurukshetra',
               action: 'Get Directions',
-              href: storeInfo.maps.directionsUrl,
+              href: getDirectionsUrl(),
               onClick: () => trackDirectionsClick(),
               external: true,
               Component: 'a' as const
             },
             {
               icon: Calendar,
-              title: 'Private Viewing',
-              desc: 'Book a consultation in our showroom',
-              action: 'Reserve Time',
+              title: 'Visit Arrangements',
+              desc: 'Ask about arranging a showroom visit',
+              action: 'Contact Us',
               href: '/appointment',
               onClick: () => {},
               external: false,

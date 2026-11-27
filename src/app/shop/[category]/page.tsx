@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { getProductsByCategory } from '@/data/products';
 import { getCategoryBySlug } from '@/data/categories';
+import { getBreadcrumbSchema } from '@/lib/structured-data';
+import { safeJsonLd } from '@/lib/site-config';
 import Link from 'next/link';
 
 const fadeUp = {
@@ -17,6 +19,13 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
   const { category } = use(params);
   const cat = getCategoryBySlug(category);
   const products = getProductsByCategory(category);
+  const breadcrumbSchema = cat
+    ? getBreadcrumbSchema([
+        { name: 'Home', url: '/' },
+        { name: 'Shop', url: '/shop' },
+        { name: cat.name, url: `/shop/${cat.slug}` },
+      ])
+    : undefined;
 
   if (!cat) {
     return (
@@ -31,6 +40,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
 
   return (
     <div className="bg-[var(--color-ivory)] min-h-screen pt-24 lg:pt-32 pb-24">
+      {breadcrumbSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />}
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
         
         <div className="text-center mb-16 lg:mb-24 max-w-3xl mx-auto">

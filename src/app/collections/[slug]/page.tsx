@@ -7,12 +7,21 @@ import { motion } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { getCollectionBySlug } from '@/data/collections';
 import { getProductsByCollection } from '@/data/products';
+import { getBreadcrumbSchema } from '@/lib/structured-data';
+import { safeJsonLd } from '@/lib/site-config';
 
 
 export default function CollectionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const collection = getCollectionBySlug(slug);
   const products = getProductsByCollection(slug);
+  const breadcrumbSchema = collection
+    ? getBreadcrumbSchema([
+        { name: 'Home', url: '/' },
+        { name: 'Collections', url: '/collections' },
+        { name: collection.name, url: `/collections/${collection.slug}` },
+      ])
+    : undefined;
 
   if (!collection) {
     return (
@@ -27,6 +36,7 @@ export default function CollectionDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <div className="bg-[var(--color-ivory)] overflow-hidden">
+      {breadcrumbSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />}
       {/* Cinematic Hero */}
       <section className="relative h-[80svh] min-h-[600px] flex items-center justify-center overflow-hidden">
         <motion.div 

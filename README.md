@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Radhika Jewellery
 
-## Getting Started
+Premium jewellery storefront built with Next.js App Router, React and Tailwind CSS. The current catalogue and store details are maintained in `src/data`; keep product and business information aligned with owner-approved records.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `SITE_URL` to the canonical HTTPS site origin when it is known. Vercel deployments use `VERCEL_PROJECT_PRODUCTION_URL` as the fallback so preview deployment URLs do not become canonical. See `.env.example` and [the SEO growth plan](docs/seo-growth-plan.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Main routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — storefront homepage
+- `/shop` and `/shop/[category]` — product catalogue
+- `/jewellery/[slug]` — product detail pages
+- `/collections` and `/collections/[slug]` — curated collections
+- `/bridal` — primary bridal landing page
+- `/guides` and `/guides/[slug]` — jewellery buying guides
+- `/store`, `/contact`, `/appointment`, `/about` — store and brand information
+- `/robots.txt` and `/sitemap.xml` — crawler configuration
 
-## Learn More
+The search and wishlist routes are marked `noindex`. Query filters are client-side and do not create indexable parameter URLs. Empty categories are omitted from the sitemap. The bridal category and collection aliases permanently redirect to `/bridal` to avoid duplicate landing pages.
 
-To learn more about Next.js, take a look at the following resources:
+## Domain migration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`SITE_URL` is the single application-level canonical origin. Set it to the final Radhika domain in Vercel after the owner chooses that domain; this repository deliberately does not assume a new domain. Follow the redirect, verification and sitemap steps in `docs/seo-growth-plan.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO content
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buying guides are maintained in `src/data/guides.ts`. The gold purity guide cites BIS consumer guidance. Keep guides useful, reviewed and distinct; do not generate city pages by swapping place names. The promotion system remains empty until an approved, current campaign is supplied in `src/data/promotions.ts`.

@@ -1,6 +1,5 @@
 export interface Product {
   id: string;
-  sku: string;
   name: string;
   slug: string;
   category: string;
@@ -14,7 +13,6 @@ export interface Product {
   gemstone: string;
   images: string[];
   video?: string;
-  availability: 'in-stock' | 'made-to-order' | 'enquire';
   featured: boolean;
   bestseller: boolean;
   occasion: string[];
@@ -25,12 +23,11 @@ export const products: Product[] = [
   // ── RINGS ──
   {
     id: 'p1',
-    sku: 'GJ-RNG-001',
     name: 'Heritage Emerald Cocktail Ring',
     slug: 'heritage-emerald-cocktail-ring',
     category: 'rings',
     collection: ['statement', 'festive'],
-    description: 'A stunning cocktail ring featuring intricate filigree work with an emerald centerpiece, surrounded by diamond accents and ruby details. Handcrafted in 22K gold.',
+    description: 'A cocktail ring featuring filigree work with an emerald centerpiece, diamond accents and ruby details in 22K gold.',
     price: null,
     priceDisplay: 'Enquire for Price',
     material: 'Gold',
@@ -38,7 +35,6 @@ export const products: Product[] = [
     weight: '8.5 g',
     gemstone: 'Emerald, Diamond, Ruby',
     images: ['/images/products/ring-1.jpg'],
-    availability: 'enquire',
     featured: true,
     bestseller: true,
     occasion: ['wedding', 'festive', 'engagement'],
@@ -46,7 +42,6 @@ export const products: Product[] = [
   },
   {
     id: 'p2',
-    sku: 'GJ-RNG-002',
     name: 'Classic Gold Band',
     slug: 'classic-gold-band',
     category: 'rings',
@@ -59,7 +54,6 @@ export const products: Product[] = [
     weight: '4.2 g',
     gemstone: '—',
     images: ['/images/products/ring-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: true,
     occasion: ['everyday', 'wedding'],
@@ -67,7 +61,6 @@ export const products: Product[] = [
   },
   {
     id: 'p3',
-    sku: 'GJ-RNG-003',
     name: 'Diamond Solitaire Ring',
     slug: 'diamond-solitaire-ring',
     category: 'rings',
@@ -80,7 +73,6 @@ export const products: Product[] = [
     weight: '3.8 g',
     gemstone: 'Diamond',
     images: ['/images/products/ring-1.jpg'],
-    availability: 'enquire',
     featured: true,
     bestseller: false,
     occasion: ['engagement', 'gift'],
@@ -90,7 +82,6 @@ export const products: Product[] = [
   // ── EARRINGS ──
   {
     id: 'p4',
-    sku: 'GJ-EAR-001',
     name: 'Heritage Pearl Jhumka',
     slug: 'heritage-pearl-jhumka',
     category: 'earrings',
@@ -103,7 +94,6 @@ export const products: Product[] = [
     weight: '14.5 g',
     gemstone: 'Pearl',
     images: ['/images/products/earring-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: true,
     occasion: ['festive', 'wedding'],
@@ -111,7 +101,6 @@ export const products: Product[] = [
   },
   {
     id: 'p5',
-    sku: 'GJ-EAR-002',
     name: 'Diamond Stud Earrings',
     slug: 'diamond-stud-earrings',
     category: 'earrings',
@@ -124,7 +113,6 @@ export const products: Product[] = [
     weight: '3.2 g',
     gemstone: 'Diamond',
     images: ['/images/products/earring-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: true,
     occasion: ['everyday', 'gift'],
@@ -132,7 +120,6 @@ export const products: Product[] = [
   },
   {
     id: 'p6',
-    sku: 'GJ-EAR-003',
     name: 'Chandbali Gold Earrings',
     slug: 'chandbali-gold-earrings',
     category: 'earrings',
@@ -145,7 +132,6 @@ export const products: Product[] = [
     weight: '18.0 g',
     gemstone: 'Kundan, Pearl',
     images: ['/images/products/earring-1.jpg'],
-    availability: 'made-to-order',
     featured: true,
     bestseller: false,
     occasion: ['wedding', 'festive'],
@@ -155,7 +141,6 @@ export const products: Product[] = [
   // ── NECKLACES ──
   {
     id: 'p7',
-    sku: 'GJ-NCK-001',
     name: 'Royal Bridal Choker',
     slug: 'royal-bridal-choker',
     category: 'necklaces',
@@ -168,7 +153,6 @@ export const products: Product[] = [
     weight: '85.0 g',
     gemstone: 'Kundan, Pearl, Ruby, Emerald',
     images: ['/images/products/necklace-1.jpg'],
-    availability: 'made-to-order',
     featured: true,
     bestseller: true,
     occasion: ['wedding'],
@@ -176,7 +160,6 @@ export const products: Product[] = [
   },
   {
     id: 'p8',
-    sku: 'GJ-NCK-002',
     name: 'Delicate Chain Pendant',
     slug: 'delicate-chain-pendant',
     category: 'necklaces',
@@ -189,7 +172,6 @@ export const products: Product[] = [
     weight: '5.2 g',
     gemstone: '—',
     images: ['/images/products/necklace-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: false,
     occasion: ['everyday'],
@@ -197,7 +179,6 @@ export const products: Product[] = [
   },
   {
     id: 'p9',
-    sku: 'GJ-NCK-003',
     name: 'Temple Necklace Set',
     slug: 'temple-necklace-set',
     category: 'necklaces',
@@ -210,7 +191,6 @@ export const products: Product[] = [
     weight: '45.0 g',
     gemstone: 'Ruby',
     images: ['/images/products/necklace-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: false,
     occasion: ['festive', 'wedding'],
@@ -220,7 +200,6 @@ export const products: Product[] = [
   // ── CHAINS ──
   {
     id: 'p10',
-    sku: 'GJ-CHN-001',
     name: 'Cuban Link Gold Chain',
     slug: 'cuban-link-gold-chain',
     category: 'chains',
@@ -233,7 +212,6 @@ export const products: Product[] = [
     weight: '25.0 g',
     gemstone: '—',
     images: ['/images/products/chain-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: true,
     occasion: ['everyday'],
@@ -241,7 +219,6 @@ export const products: Product[] = [
   },
   {
     id: 'p11',
-    sku: 'GJ-CHN-002',
     name: 'Classic Rope Chain',
     slug: 'classic-rope-chain',
     category: 'chains',
@@ -254,7 +231,6 @@ export const products: Product[] = [
     weight: '15.0 g',
     gemstone: '—',
     images: ['/images/products/chain-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: false,
     occasion: ['everyday'],
@@ -264,12 +240,11 @@ export const products: Product[] = [
   // ── BANGLES ──
   {
     id: 'p12',
-    sku: 'GJ-BNG-001',
     name: 'Filigree Gold Bangle Set',
     slug: 'filigree-gold-bangle-set',
     category: 'bangles',
     collection: ['festive', 'statement'],
-    description: 'A set of three exquisite gold bangles featuring delicate filigree patterns and floral motifs. Each bangle is individually handcrafted.',
+    description: 'A set of three gold bangles featuring filigree patterns and floral motifs.',
     price: 78000,
     priceDisplay: '₹78,000',
     material: 'Gold',
@@ -277,7 +252,6 @@ export const products: Product[] = [
     weight: '32.0 g',
     gemstone: '—',
     images: ['/images/products/bangle-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: true,
     occasion: ['festive', 'wedding'],
@@ -285,7 +259,6 @@ export const products: Product[] = [
   },
   {
     id: 'p13',
-    sku: 'GJ-BNG-002',
     name: 'Diamond Accent Kada',
     slug: 'diamond-accent-kada',
     category: 'bangles',
@@ -298,7 +271,6 @@ export const products: Product[] = [
     weight: '22.0 g',
     gemstone: 'Diamond',
     images: ['/images/products/bangle-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: false,
     occasion: ['everyday', 'festive'],
@@ -308,7 +280,6 @@ export const products: Product[] = [
   // ── BRACELETS ──
   {
     id: 'p14',
-    sku: 'GJ-BRC-001',
     name: 'Flora Diamond Bracelet',
     slug: 'flora-diamond-bracelet',
     category: 'bracelets',
@@ -321,7 +292,6 @@ export const products: Product[] = [
     weight: '6.5 g',
     gemstone: 'Diamond',
     images: ['/images/products/bracelet-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: true,
     occasion: ['everyday', 'gift'],
@@ -329,7 +299,6 @@ export const products: Product[] = [
   },
   {
     id: 'p15',
-    sku: 'GJ-BRC-002',
     name: "Men's Classic Gold Bracelet",
     slug: 'mens-classic-gold-bracelet',
     category: 'bracelets',
@@ -342,7 +311,6 @@ export const products: Product[] = [
     weight: '20.0 g',
     gemstone: '—',
     images: ['/images/products/chain-1.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: false,
     occasion: ['everyday', 'gift'],
@@ -352,7 +320,6 @@ export const products: Product[] = [
   // ── BRIDAL ──
   {
     id: 'p16',
-    sku: 'GJ-BRD-001',
     name: 'Complete Bridal Set — Maharani',
     slug: 'complete-bridal-set-maharani',
     category: 'bridal',
@@ -365,7 +332,6 @@ export const products: Product[] = [
     weight: '180.0 g',
     gemstone: 'Kundan, Pearl, Ruby',
     images: ['/images/editorial/bridal-hero.jpg'],
-    availability: 'made-to-order',
     featured: true,
     bestseller: true,
     occasion: ['wedding'],
@@ -373,7 +339,6 @@ export const products: Product[] = [
   },
   {
     id: 'p17',
-    sku: 'GJ-BRD-002',
     name: 'Bridal Maang Tikka',
     slug: 'bridal-maang-tikka',
     category: 'bridal',
@@ -386,7 +351,6 @@ export const products: Product[] = [
     weight: '12.0 g',
     gemstone: 'Polki Diamond, Pearl',
     images: ['/images/editorial/bridal-hero.jpg'],
-    availability: 'in-stock',
     featured: false,
     bestseller: false,
     occasion: ['wedding'],
@@ -396,7 +360,6 @@ export const products: Product[] = [
   // ── MEN'S ──
   {
     id: 'p18',
-    sku: 'GJ-MEN-001',
     name: "Men's Signet Ring",
     slug: 'mens-signet-ring',
     category: 'mens',
@@ -409,7 +372,6 @@ export const products: Product[] = [
     weight: '8.0 g',
     gemstone: '—',
     images: ['/images/products/ring-1.jpg'],
-    availability: 'in-stock',
     featured: true,
     bestseller: false,
     occasion: ['everyday', 'gift'],
