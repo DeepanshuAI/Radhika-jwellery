@@ -8,7 +8,7 @@ const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-100px' },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 export default function AboutPage() {
@@ -28,7 +28,7 @@ export default function AboutPage() {
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 1, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
           className="font-[family-name:var(--font-display)] text-[var(--color-obsidian)] text-5xl md:text-7xl lg:text-8xl leading-[1.1] max-w-4xl mx-auto"
         >
           A name passed from <span className="italic text-[var(--color-champagne-dark)]">one generation</span> to another.
@@ -42,7 +42,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
             className="lg:col-span-8 relative aspect-[4/3] overflow-hidden bg-[var(--color-charcoal)]"
           >
             {/* Main large image */}

@@ -8,7 +8,7 @@ import { collections } from '@/data/collections';
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 export default function CollectionsPage() {
@@ -40,7 +40,7 @@ export default function CollectionsPage() {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+              transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
               className="group"
             >
               <Link href={`/collections/${col.slug}`} className="grid lg:grid-cols-2 gap-8 lg:gap-0 items-center">

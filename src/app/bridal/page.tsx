@@ -10,7 +10,7 @@ const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-100px' },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 export default function BridalPage() {
@@ -48,7 +48,7 @@ export default function BridalPage() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
             className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-9xl text-white tracking-tight leading-[1]"
           >
             For the beginning<br/>

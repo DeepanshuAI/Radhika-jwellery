@@ -19,7 +19,7 @@ export default function ContactPage() {
             Connect With Us
           </motion.p>
           <motion.h1 
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.21, 0.47, 0.32, 0.98] }}
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
             className="font-[family-name:var(--font-display)] text-[var(--color-obsidian)] text-4xl lg:text-5xl"
           >
             At Your Service
@@ -82,9 +82,8 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
               >
-                {/* @ts-expect-error Component types can vary */}
                 <Comp
                   href={item.href}
                   target={item.external ? '_blank' : undefined}

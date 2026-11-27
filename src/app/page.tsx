@@ -14,7 +14,7 @@ const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 const staggerContainer = {
@@ -27,7 +27,7 @@ const staggerContainer = {
 const staggerItem = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 // Main Component
@@ -58,7 +58,7 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
           >
             <h1 className="font-[family-name:var(--font-display)] text-[var(--color-ivory)] text-5xl md:text-7xl lg:text-8xl xl:text-9xl tracking-tight leading-[0.9]">
               RADHIKA
@@ -160,7 +160,7 @@ export default function HomePage() {
               initial={{ opacity: 0, clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
               whileInView={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)" }}
               viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 1.4, ease: [0.19, 1, 0.22, 1] }}
+              transition={{ duration: 1.4, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
               className="lg:col-span-8 relative aspect-[4/3] md:aspect-[16/9] lg:aspect-[3/2] overflow-hidden bg-[var(--color-surface-alt)]"
             >
               {/* Replace image path if needed, using bridal-hero for now as placeholder for signature */}
@@ -220,7 +220,7 @@ export default function HomePage() {
                       <h3 className="font-[family-name:var(--font-display)] text-xl text-[var(--color-obsidian)] group-hover:text-[var(--color-champagne-dark)] transition-colors line-clamp-1">{product.name}</h3>
                     </div>
                     <p className="text-sm text-[var(--color-obsidian)] font-light mt-6">
-                      {product.price > 0 ? `₹${product.price.toLocaleString('en-IN')}` : 'Enquire'}
+                      {product.price != null && product.price > 0 ? `₹${product.price.toLocaleString('en-IN')}` : 'Enquire'}
                     </p>
                   </div>
                 </Link>

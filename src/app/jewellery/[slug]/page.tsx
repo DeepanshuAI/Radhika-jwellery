@@ -14,7 +14,7 @@ import { ProductCard } from '@/components/ProductCard';
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] },
+  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
 };
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -63,7 +63,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
             className="lg:col-span-7 space-y-8"
           >
             <div className="relative aspect-[4/5] bg-[var(--color-surface-alt)] overflow-hidden">

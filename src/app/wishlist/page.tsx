@@ -57,7 +57,7 @@ export default function WishlistPage() {
                 key={product.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
                 className="flex flex-col sm:flex-row gap-6 lg:gap-10 p-6 bg-[var(--color-surface)] border border-[var(--color-border)] items-center group"
               >
                 <Link href={`/jewellery/${product.slug}`} className="relative w-32 h-40 flex-shrink-0 overflow-hidden bg-[var(--color-surface-alt)]">

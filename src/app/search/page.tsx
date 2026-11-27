@@ -82,7 +82,7 @@ export default function SearchPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
           >
             <div className="flex justify-between items-end border-b border-[var(--color-border)] pb-4 mb-12">
               <h2 className="font-[family-name:var(--font-display)] text-3xl text-[var(--color-obsidian)]">Results</h2>
