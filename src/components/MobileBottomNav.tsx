@@ -1,9 +1,6 @@
-'use client';
-
-import Link from 'next/link';
+/* eslint-disable @next/next/no-html-link-for-pages -- Native anchors keep this static navigation hydration-free. */
 import { Home, ShoppingBag, Search, Heart, MessageCircle, Phone } from 'lucide-react';
 import { getWhatsAppUrl, getCallUrl } from '@/data/store-info';
-import { trackWhatsAppClick, trackCallClick } from '@/lib/analytics';
 
 export function MobileBottomNav() {
   return (
@@ -14,7 +11,6 @@ export function MobileBottomNav() {
           href={getWhatsAppUrl('Hello Radhika Jewellery, I would like to enquire about your jewellery collection.')}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick()}
           className="flex-1 flex items-center justify-center gap-2 py-3 bg-[var(--color-obsidian)] text-white text-[10px] tracking-[0.15em] uppercase hover:bg-[var(--color-champagne-dark)] transition-colors"
         >
           <MessageCircle size={14} strokeWidth={1.5} />
@@ -22,7 +18,6 @@ export function MobileBottomNav() {
         </a>
         <a
           href={getCallUrl()}
-          onClick={() => trackCallClick()}
           className="flex-1 flex items-center justify-center gap-2 py-3 bg-white text-[var(--color-obsidian)] text-[10px] tracking-[0.15em] uppercase hover:bg-[var(--color-surface-alt)] transition-colors"
         >
           <Phone size={14} strokeWidth={1.5} />
@@ -31,24 +26,24 @@ export function MobileBottomNav() {
       </div>
 
       {/* Navigation row */}
-      <div className="flex items-center justify-around py-3">
-        <Link href="/" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
+      <nav aria-label="Mobile navigation" className="flex items-center justify-around py-3">
+        <a href="/" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
           <Home size={18} strokeWidth={1.5} />
           <span className="text-[9px] tracking-[0.15em] uppercase">Home</span>
-        </Link>
-        <Link href="/shop" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
+        </a>
+        <a href="/shop" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
           <ShoppingBag size={18} strokeWidth={1.5} />
           <span className="text-[9px] tracking-[0.15em] uppercase">Shop</span>
-        </Link>
-        <Link href="/search" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
+        </a>
+        <a href="/search" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
           <Search size={18} strokeWidth={1.5} />
           <span className="text-[9px] tracking-[0.15em] uppercase">Search</span>
-        </Link>
-        <Link href="/wishlist" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
+        </a>
+        <a href="/wishlist" className="flex flex-col items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-obsidian)] transition-colors p-1">
           <Heart size={18} strokeWidth={1.5} />
           <span className="text-[9px] tracking-[0.15em] uppercase">Saved</span>
-        </Link>
-      </div>
+        </a>
+      </nav>
     </div>
   );
 }
