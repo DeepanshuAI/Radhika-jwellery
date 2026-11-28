@@ -23,9 +23,9 @@ export function Footer() {
           
           {/* Shop */}
           <div>
-            <h4 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
               Shop
-            </h4>
+            </h3>
             <ul className="space-y-4">
               {['Rings', 'Earrings', 'Necklaces', 'Chains', 'Bangles', 'Bracelets'].map((item) => (
                 <li key={item}>
@@ -39,9 +39,9 @@ export function Footer() {
 
           {/* Experience */}
           <div>
-            <h4 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
               Experience
-            </h4>
+            </h3>
             <ul className="space-y-4">
               {[
                 { label: 'Bridal Collection', href: '/bridal' },
@@ -62,9 +62,9 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
               Contact
-            </h4>
+            </h3>
             <ul className="space-y-4">
               <li>
                 <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-sm font-light tracking-[0.05em] text-[var(--color-neutral)] hover:text-white transition-colors">
@@ -81,9 +81,9 @@ export function Footer() {
 
           {/* Showroom */}
           <div>
-            <h4 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase font-medium mb-8 text-[var(--color-champagne)]">
               Kurukshetra Showroom
-            </h4>
+            </h3>
             <p className="text-sm font-light tracking-[0.05em] text-[var(--color-neutral)] leading-relaxed mb-6">
               {storeInfo.address.full}
             </p>
@@ -99,7 +99,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-24 pt-8 border-t border-[var(--color-ivory)]/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <p className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-neutral)]/50">
+          <p className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-neutral)]/80">
             © {new Date().getFullYear()} Radhika Jewellery. All rights reserved.
           </p>
         </div>

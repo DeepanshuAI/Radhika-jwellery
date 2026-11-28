@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { MapPin, Phone, MessageCircle, Calendar } from 'lucide-react';
 import { storeInfo, getWhatsAppUrl, getCallUrl, getDirectionsUrl } from '@/data/store-info';
 import { trackDirectionsClick, trackCallClick, trackWhatsAppClick } from '@/lib/analytics';
@@ -12,24 +11,21 @@ export default function ContactPage() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         
         <div className="text-center mb-16 lg:mb-24">
-          <motion.p 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
+          <p
             className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
           >
             Connect With Us
-          </motion.p>
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-[var(--color-obsidian)] text-4xl lg:text-5xl"
           >
             At Your Service
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}
+          </h1>
+          <p
             className="text-[var(--color-muted)] font-light mt-6 max-w-lg mx-auto"
           >
             Contact Radhika Jewellery to ask about a specific piece, store details or visit arrangements.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -74,15 +70,11 @@ export default function ContactPage() {
               external: false,
               Component: Link
             },
-          ].map((item, i) => {
+          ].map((item) => {
             const Comp = item.Component;
             return (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
               >
                 <Comp
                   href={item.href}
@@ -100,7 +92,7 @@ export default function ContactPage() {
                     {item.action}
                   </span>
                 </Comp>
-              </motion.div>
+              </div>
             );
           })}
         </div>

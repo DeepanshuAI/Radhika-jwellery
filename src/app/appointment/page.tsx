@@ -2,14 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { trackAppointmentSubmit } from '@/lib/analytics';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
+
 
 export default function AppointmentPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -41,25 +36,18 @@ export default function AppointmentPage() {
             </div>
 
             <div className="relative z-10 text-white">
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
+              <p
                 className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne)] mb-8"
               >
                 Private Consultation
-              </motion.p>
-              <motion.h1
-                {...fadeUp}
+              </p>
+              <h1
                 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl lg:text-7xl leading-[1.1] mb-8"
               >
                 Your Jewellery.<br/>
                 <span className="italic text-[var(--color-champagne-light)]">Your Moment.</span>
-              </motion.h1>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.2 }}
+              </h1>
+              <div
                 className="space-y-6 text-white/80 font-light leading-relaxed max-w-md"
               >
                 <p>
@@ -68,7 +56,7 @@ export default function AppointmentPage() {
                 <p>
                   The showroom address and current opening hours are listed on the store page. Please contact the team to confirm visit arrangements.
                 </p>
-              </motion.div>
+              </div>
             </div>
           </div>
 
@@ -76,10 +64,7 @@ export default function AppointmentPage() {
           <div className="p-10 lg:p-20 flex items-center justify-center bg-[var(--color-surface)]">
             <div className="w-full max-w-md">
               {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8 }}
+                <div
                   className="text-center py-12"
                 >
                   <h2 className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-obsidian)] mb-4">
@@ -88,18 +73,19 @@ export default function AppointmentPage() {
                   <p className="text-[var(--color-muted)] font-light leading-relaxed">
                     Your request has been received. Our concierge will contact you shortly to confirm your appointment details.
                   </p>
-                </motion.div>
+                </div>
               ) : (
-                <motion.form
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
+                <form
                   onSubmit={handleSubmit}
                   className="space-y-8"
                 >
                   <div className="space-y-6">
                     <div>
+                      <label className="sr-only" htmlFor="appointment-name">Full name</label>
                       <input
+                        id="appointment-name"
+                        name="name"
+                        autoComplete="name"
                         type="text"
                         required
                         placeholder="Full Name"
@@ -109,7 +95,11 @@ export default function AppointmentPage() {
                       />
                     </div>
                     <div>
+                      <label className="sr-only" htmlFor="appointment-phone">Phone number</label>
                       <input
+                        id="appointment-phone"
+                        name="phone"
+                        autoComplete="tel"
                         type="tel"
                         required
                         placeholder="Phone Number"
@@ -119,7 +109,11 @@ export default function AppointmentPage() {
                       />
                     </div>
                     <div>
+                      <label className="sr-only" htmlFor="appointment-email">Email address</label>
                       <input
+                        id="appointment-email"
+                        name="email"
+                        autoComplete="email"
                         type="email"
                         placeholder="Email Address (Optional)"
                         value={formData.email}
@@ -130,8 +124,10 @@ export default function AppointmentPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                       <div className="relative">
-                        <label className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Date</label>
+                        <label htmlFor="appointment-date" className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Date</label>
                         <input
+                          id="appointment-date"
+                          name="date"
                           type="date"
                           value={formData.date}
                           onChange={(e) => setFormData({ ...formData, date: e.target.value })}
@@ -139,8 +135,10 @@ export default function AppointmentPage() {
                         />
                       </div>
                       <div className="relative">
-                        <label className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Time</label>
+                        <label htmlFor="appointment-time" className="absolute -top-3 left-0 text-[10px] tracking-widest uppercase text-[var(--color-muted)]">Time</label>
                         <input
+                          id="appointment-time"
+                          name="time"
                           type="time"
                           value={formData.time}
                           onChange={(e) => setFormData({ ...formData, time: e.target.value })}
@@ -150,7 +148,10 @@ export default function AppointmentPage() {
                     </div>
 
                     <div className="relative pt-4">
+                      <label className="sr-only" htmlFor="appointment-subject">Subject of consultation</label>
                       <select
+                        id="appointment-subject"
+                        name="jewelleryType"
                         value={formData.jewelleryType}
                         onChange={(e) => setFormData({ ...formData, jewelleryType: e.target.value })}
                         className="w-full bg-transparent border-b border-[var(--color-border)] py-4 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors appearance-none font-light"
@@ -166,7 +167,10 @@ export default function AppointmentPage() {
                     </div>
 
                     <div>
+                      <label className="sr-only" htmlFor="appointment-message">Message</label>
                       <textarea
+                        id="appointment-message"
+                        name="message"
                         rows={3}
                         placeholder="Please share any specific details or pieces you are interested in..."
                         value={formData.message}
@@ -179,7 +183,7 @@ export default function AppointmentPage() {
                   <button type="submit" className="w-full bg-[var(--color-obsidian)] text-white py-4 text-xs tracking-[0.15em] uppercase hover:bg-[var(--color-champagne-dark)] transition-colors duration-500">
                     Request Appointment
                   </button>
-                </motion.form>
+                </form>
               )}
             </div>
           </div>

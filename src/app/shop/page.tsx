@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { products } from '@/data/products';
 import { categories } from '@/data/categories';
@@ -10,11 +9,7 @@ import { categories } from '@/data/categories';
 const materials = ['Gold', 'Diamond'];
 const styles = ['Traditional', 'Contemporary', 'Minimal', 'Bridal', 'Statement', 'Everyday'];
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
+
 
 export default function ShopPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -109,19 +104,17 @@ export default function ShopPage() {
         
         {/* Header */}
         <div className="mb-16 lg:mb-24 text-center lg:text-left">
-          <motion.p 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
+          <p
             className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
           >
             The Boutique
-          </motion.p>
-          <motion.h1 
-            {...fadeUp}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-[var(--color-obsidian)] leading-[1.1]"
           >
             Curated pieces for <br className="hidden md:block" />
             <span className="italic text-[var(--color-champagne-dark)]">your private collection.</span>
-          </motion.h1>
+          </h1>
         </div>
 
         {/* Mobile filter toggle */}
@@ -178,20 +171,13 @@ export default function ShopPage() {
       </div>
 
       {/* Mobile Filter Drawer */}
-      <AnimatePresence>
+      <>
         {mobileFiltersOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
             className="fixed inset-0 z-[100] bg-[var(--color-obsidian)]/80 backdrop-blur-sm"
             onClick={() => setMobileFiltersOpen(false)}
           >
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            <div
               className="absolute right-0 top-0 bottom-0 w-full max-w-[320px] bg-[var(--color-ivory)] p-8 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
@@ -208,10 +194,10 @@ export default function ShopPage() {
               >
                 View {filtered.length} Pieces
               </button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      </>
     </div>
   );
 }

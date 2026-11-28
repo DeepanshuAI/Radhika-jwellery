@@ -13,7 +13,7 @@
   --color-charcoal: #171615;
   --color-neutral: #E8E0D3;
   --color-champagne-light: #D5B97A;
-  --color-champagne-dark: #8A8176;
+  --color-champagne-dark: #665D53;
 
   /* ── Semantic Colors ── */
   --color-background: #F5F1E9;
@@ -22,7 +22,7 @@
   --color-surface-alt: #E8E0D3;
   --color-border: #E8E0D3;
   --color-border-light: #F5F1E9;
-  --color-muted: #8A8176;
+  --color-muted: #665D53;
 
   /* ── Typography ── */
   --font-display: var(--font-cormorant);
@@ -70,8 +70,42 @@ h3 {
 
 /* ── Focus States ── */
 *:focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-obsidian);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-ivory);
+}
+
+.collection-worlds__image {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.collection-worlds__preview [data-collection-preview="0"] {
+  opacity: 1;
+}
+
+.collection-worlds__desktop:has([data-collection-index="1"]:hover) [data-collection-preview="1"],
+.collection-worlds__desktop:has([data-collection-index="1"]:focus-visible) [data-collection-preview="1"],
+.collection-worlds__desktop:has([data-collection-index="2"]:hover) [data-collection-preview="2"],
+.collection-worlds__desktop:has([data-collection-index="2"]:focus-visible) [data-collection-preview="2"],
+.collection-worlds__desktop:has([data-collection-index="3"]:hover) [data-collection-preview="3"],
+.collection-worlds__desktop:has([data-collection-index="3"]:focus-visible) [data-collection-preview="3"] {
+  opacity: 1;
+}
+
+.collection-worlds__link {
+  opacity: 0.75;
+}
+
+.collection-worlds__link:hover,
+.collection-worlds__link:focus-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-worlds__image {
+    transition: none;
+  }
 }
 
 /* ── Scrollbar (subtle) ── */
@@ -147,7 +181,7 @@ img {
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, opacity 300ms ease, transform 300ms ease, box-shadow 300ms ease;
   position: relative;
   overflow: hidden;
 }

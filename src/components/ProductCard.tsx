@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
-import { motion } from 'framer-motion';
 import type { Product } from '@/data/products';
 import { useWishlist } from '@/hooks/useWishlist';
 import { trackWishlistAdd } from '@/lib/analytics';
@@ -13,16 +12,12 @@ interface ProductCardProps {
   index?: number;
 }
 
-export function ProductCard({ product, index = 0 }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const { isInWishlist, toggle } = useWishlist();
   const isWished = isInWishlist(product.id);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 1, delay: (index % 3) * 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+    <article
       className="group"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[var(--color-surface-alt)] mb-6">
@@ -70,6 +65,6 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           {product.priceDisplay}
         </p>
       </div>
-    </motion.article>
+    </article>
   );
 }

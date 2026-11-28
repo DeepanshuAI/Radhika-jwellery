@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, Heart, Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { label: 'Shop', href: '/shop' },
@@ -19,6 +18,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const openMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Determine if we should start transparent based on the page
   const hasDarkHero = pathname === '/' || pathname === '/bridal';
@@ -41,6 +42,40 @@ export function Navbar() {
     }
     return () => {
       document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const menu = mobileMenuRef.current;
+    const menuTrigger = openMenuButtonRef.current;
+    const focusable = menu?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+    focusable?.[0]?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      menuTrigger?.focus();
     };
   }, [mobileOpen]);
 
@@ -120,9 +155,12 @@ export function Navbar() {
                 <Heart size={20} strokeWidth={1.2} />
               </Link>
               <button
+                ref={openMenuButtonRef}
                 onClick={() => setMobileOpen(true)}
                 className={`p-2 ${textColorClass}`}
                 aria-label="Open menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
               >
                 <Menu size={22} strokeWidth={1.2} />
               </button>
@@ -132,15 +170,8 @@ export function Navbar() {
       </header>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-            className="fixed inset-0 z-[100] bg-[var(--color-ivory)] flex flex-col"
-          >
+      {mobileOpen && (
+          <div ref={mobileMenuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" className="fixed inset-0 z-[100] bg-[var(--color-ivory)] flex flex-col">
             <div className="flex items-center justify-between px-6 py-4">
               <Link
                 href="/"
@@ -159,13 +190,8 @@ export function Navbar() {
             </div>
             
             <nav className="flex-1 flex flex-col justify-center px-10 gap-8">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-                >
+              {navLinks.map((link) => (
+                <div key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
@@ -173,15 +199,10 @@ export function Navbar() {
                   >
                     {link.label}
                   </Link>
-                </motion.div>
+                </div>
               ))}
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.1, duration: 0.5 }}
-                className="pt-8 border-t border-[var(--color-border)] mt-4 flex flex-col gap-6"
-              >
+
+              <div className="pt-8 border-t border-[var(--color-border)] mt-4 flex flex-col gap-6">
                 <Link
                   href="/appointment"
                   onClick={() => setMobileOpen(false)}
@@ -196,11 +217,10 @@ export function Navbar() {
                 >
                   <Search size={14} /> Search Collection
                 </Link>
-              </motion.div>
+              </div>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

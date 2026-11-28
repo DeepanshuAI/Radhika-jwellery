@@ -1,50 +1,21 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { ActivePromotions } from '@/components/ActivePromotions';
 
 import { getFeaturedProducts } from '@/data/products';
 import { storeInfo, getCallUrl, getDirectionsUrl } from '@/data/store-info';
-import { useState, useRef } from 'react';
+import AppointmentForm from '@/components/AppointmentForm';
 
-// Animation variants
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
-
-const staggerContainer = {
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { staggerChildren: 0.15 },
-};
-
-const staggerItem = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
-
-// Main Component
 export default function HomePage() {
   const featuredProducts = getFeaturedProducts();
-  const heroRef = useRef(null);
-  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(heroScroll, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(heroScroll, [0, 1], [1, 0]);
 
   return (
     <div className="bg-[var(--color-ivory)] overflow-hidden">
       <ActivePromotions />
       {/* 1. CINEMATIC HERO */}
-      <section ref={heroRef} className="relative h-[100svh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0">
+      <section className="relative h-[100svh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
           <Image
             src="/images/hero/hero-main.jpg"
             alt="Model wearing gold jewellery"
@@ -54,59 +25,46 @@ export default function HomePage() {
             quality={85}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-        </motion.div>
-        
+        </div>
+
         <div className="relative z-10 w-full px-6 flex flex-col items-center text-center mt-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
-          >
-            <h1 className="font-[family-name:var(--font-display)] text-[var(--color-ivory)] text-5xl md:text-7xl lg:text-8xl xl:text-9xl tracking-tight leading-[0.9]">
+          <h1 className="font-[family-name:var(--font-display)] text-[var(--color-ivory)] text-5xl md:text-7xl lg:text-8xl xl:text-9xl tracking-tight leading-[0.9]">
               RADHIKA
               <span className="block text-4xl md:text-6xl lg:text-7xl mt-3 text-[var(--color-champagne-light)] italic tracking-normal">Jewellery</span>
-            </h1>
-          </motion.div>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
+          </h1>
+
+          <p
             className="mt-10 text-[var(--color-neutral)] text-sm md:text-base tracking-[0.2em] uppercase font-light"
           >
             Jewellery that becomes part of your story.
-          </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
+          </p>
+
+          <div
             className="mt-12 flex flex-col sm:flex-row gap-6"
           >
             <Link href="/shop" className="group flex items-center justify-center gap-3 text-[var(--color-ivory)] text-sm tracking-[0.1em] uppercase border-b border-[var(--color-ivory)]/30 pb-2 hover:border-[var(--color-ivory)] transition-colors">
               Explore The Collection
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* 2. BRAND INTRODUCTION */}
       <section className="py-32 md:py-48 px-6 md:px-10 lg:px-16">
         <div className="max-w-[1200px] mx-auto text-center">
-          <motion.h2 
-            {...fadeUp}
+          <h2
+
             className="font-[family-name:var(--font-display)] text-4xl md:text-6xl lg:text-7xl text-[var(--color-obsidian)] leading-[1.1] max-w-4xl mx-auto"
           >
             Some pieces are worn.<br/>
             <span className="text-[var(--color-champagne-dark)] italic">Some become memories.</span>
-          </motion.h2>
-          <motion.p 
-            {...fadeUp} transition={{ delay: 0.2, duration: 0.8 }}
+          </h2>
+          <p
             className="mt-8 text-[var(--color-muted)] max-w-xl mx-auto text-lg md:text-xl leading-relaxed font-light"
           >
             Explore jewellery collections for celebrations, milestones and everyday moments.
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -114,30 +72,26 @@ export default function HomePage() {
       <section className="py-24 bg-[var(--color-obsidian)] text-[var(--color-ivory)]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 1.2 }}
+            <div
               className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden"
             >
               <Image src="/images/products/necklace-1.jpg" alt="Necklace detail" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-            </motion.div>
+            </div>
             <div className="flex flex-col justify-center max-w-xl lg:pl-10">
-              <motion.span {...fadeUp} className="text-[var(--color-champagne)] tracking-[0.2em] text-xs uppercase mb-6 block">Explore the Collection</motion.span>
-              <motion.div {...staggerContainer} className="space-y-12">
+              <span  className="text-[var(--color-champagne)] tracking-[0.2em] text-xs uppercase mb-6 block">Explore the Collection</span>
+              <div  className="space-y-12">
                 {[
                   { title: "Designs", desc: "Browse a range of styles across rings, earrings, necklaces and more." },
                   { title: "Collections", desc: "Browse rings, earrings, necklaces, chains, bangles and bracelets across the current collection." },
                   { title: "Product details", desc: "Ask about materials, purity, stones and current availability for a specific piece." }
                 ].map((item, idx) => (
-                  <motion.div key={idx} variants={staggerItem} className="border-l border-[var(--color-charcoal)] pl-8 relative group">
+                  <div key={idx} className="border-l border-[var(--color-charcoal)] pl-8 relative group">
                     <div className="absolute left-0 top-0 w-px h-0 bg-[var(--color-champagne)] transition-all duration-1000 group-hover:h-full" />
                     <h3 className="font-[family-name:var(--font-display)] text-3xl mb-3">{item.title}</h3>
                     <p className="text-[var(--color-neutral)] opacity-80 leading-relaxed font-light">{item.desc}</p>
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -147,7 +101,7 @@ export default function HomePage() {
       <section className="py-32 px-6 md:px-10 lg:px-16">
         <div className="max-w-[1600px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <motion.div {...fadeUp} className="lg:col-span-4 pb-12 lg:pb-24">
+            <div  className="lg:col-span-4 pb-12 lg:pb-24">
               <span className="text-[var(--color-champagne-dark)] tracking-[0.15em] text-xs uppercase mb-6 block">Statement Collection</span>
               <h2 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl text-[var(--color-obsidian)] leading-[1.1] mb-6">
                 Designed for<br/>moments worth<br/><span className="italic">remembering.</span>
@@ -156,18 +110,14 @@ export default function HomePage() {
                 Explore Collection
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
-              whileInView={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)" }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 1.4, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
+            </div>
+
+            <div
               className="lg:col-span-8 relative aspect-[4/3] md:aspect-[16/9] lg:aspect-[3/2] overflow-hidden bg-[var(--color-surface-alt)]"
             >
               {/* Replace image path if needed, using bridal-hero for now as placeholder for signature */}
               <Image src="/images/editorial/bridal-hero.jpg" alt="Signature Collection" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -176,42 +126,38 @@ export default function HomePage() {
       <section className="py-24 bg-[var(--color-surface)]">
         <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <motion.div {...fadeUp} className="max-w-xl">
+            <div  className="max-w-xl">
               <h2 className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-obsidian)]">Curated Selection</h2>
               <p className="text-[var(--color-muted)] mt-4 font-light">Explore pieces from the current jewellery collection.</p>
-            </motion.div>
-            <motion.div {...fadeUp}>
+            </div>
+            <div >
               <Link href="/shop" className="text-xs tracking-[0.1em] uppercase text-[var(--color-obsidian)] border-b border-transparent hover:border-[var(--color-obsidian)] transition-colors pb-1">
                 View All Jewellery
               </Link>
-            </motion.div>
+            </div>
           </div>
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-6 lg:gap-y-12">
-            {featuredProducts.slice(0, 4).map((product, i) => (
-              <motion.div
+            {featuredProducts.slice(0, 4).map((product) => (
+              <div
                 key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.8, delay: i * 0.15 }}
                 className="group"
               >
                 <Link href={`/jewellery/${product.slug}`} className="block">
                   <div className="relative aspect-[3/4] overflow-hidden bg-[var(--color-surface-alt)] mb-6">
-                    <Image 
-                      src={product.images[0]} 
-                      alt={product.name} 
-                      fill 
-                      className="object-cover transition-transform duration-1000 group-hover:scale-105" 
+                    <Image
+                      src={product.images[0]}
+                      alt={product.name}
+                      fill
+                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                     {product.images[1] && (
-                      <Image 
-                        src={product.images[1]} 
-                        alt={`${product.name} alternate view`} 
-                        fill 
-                        className="object-cover absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" 
+                      <Image
+                        src={product.images[1]}
+                        alt={`${product.name} alternate view`}
+                        fill
+                        className="object-cover absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       />
                     )}
@@ -226,7 +172,7 @@ export default function HomePage() {
                     </p>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -238,17 +184,13 @@ export default function HomePage() {
           <Image src="/images/products/bangle-1.jpg" alt="Gold bangle detail" fill className="object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </div>
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+        <div
           className="relative z-10 text-center px-6"
         >
           <h2 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-8xl text-white italic tracking-tight drop-shadow-lg">
             Made to be remembered.
           </h2>
-        </motion.div>
+        </div>
       </section>
 
       {/* 7. COLLECTION WORLDS (Interactive Hover) */}
@@ -258,11 +200,7 @@ export default function HomePage() {
       <section className="py-24 lg:py-32 px-6 md:px-10 lg:px-16 bg-[var(--color-obsidian)] text-[var(--color-ivory)] overflow-hidden">
         <div className="max-w-[1600px] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
+            <div
               className="order-2 lg:order-1"
             >
               <h2 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl text-[var(--color-ivory)] leading-[1.1] mb-8">
@@ -279,16 +217,12 @@ export default function HomePage() {
                   Book Consultation
                 </Link>
               </div>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2 }}
+            </div>
+            <div
               className="order-1 lg:order-2 relative aspect-[3/4] overflow-hidden bg-[var(--color-charcoal)]"
             >
               <Image src="/images/editorial/bridal-hero.jpg" alt="Bridal Experience" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -296,19 +230,17 @@ export default function HomePage() {
       {/* 9. HERITAGE / STORY */}
       <section className="py-32 px-6 md:px-10 lg:px-16">
         <div className="max-w-[1000px] mx-auto text-center">
-          <motion.p {...fadeUp} className="text-xs tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-8">About Radhika Jewellery</motion.p>
-          <motion.h2 
-            {...fadeUp} transition={{ delay: 0.1 }}
+          <p  className="text-xs tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-8">About Radhika Jewellery</p>
+          <h2
             className="font-[family-name:var(--font-display)] text-4xl md:text-6xl text-[var(--color-obsidian)] leading-[1.2] mb-12"
           >
             Jewellery for life&apos;s moments.
-          </motion.h2>
-          <motion.p 
-            {...fadeUp} transition={{ delay: 0.2 }}
+          </h2>
+          <p
             className="text-[var(--color-muted)] text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto"
           >
             Explore the current jewellery collections and contact Radhika Jewellery to ask about a design, its specifications or availability.
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -341,13 +273,13 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          
+
           {/* Appointment Right */}
           <div className="p-10 lg:p-20 flex items-center justify-center bg-[var(--color-surface-alt)]">
             <div className="w-full max-w-md">
               <h2 className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-obsidian)] mb-4">Request Consultation</h2>
               <p className="text-[var(--color-muted)] font-light mb-12">Contact us to ask about a visit, product details or current consultation arrangements.</p>
-              
+
               <AppointmentForm />
             </div>
           </div>
@@ -356,7 +288,7 @@ export default function HomePage() {
 
       {/* 12. FINAL CTA */}
       <section className="py-32 px-6 md:px-10 lg:px-16 text-center bg-[var(--color-ivory)]">
-        <motion.div {...fadeUp} className="max-w-3xl mx-auto">
+        <div  className="max-w-3xl mx-auto">
           <h2 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl text-[var(--color-obsidian)] leading-[1.1] mb-12">
             Some moments pass.<br/><span className="italic text-[var(--color-champagne-dark)]">The right jewellery remains.</span>
           </h2>
@@ -365,7 +297,7 @@ export default function HomePage() {
               Explore The Collection
             </Link>
           </div>
-        </motion.div>
+        </div>
       </section>
     </div>
   );
@@ -375,50 +307,34 @@ export default function HomePage() {
 
 function CollectionWorlds() {
   const collections = [
-    { name: "Rings", image: "/images/products/ring-1.jpg", href: "/shop/rings" },
-    { name: "Earrings", image: "/images/products/earring-1.jpg", href: "/shop/earrings" },
-    { name: "Necklaces", image: "/images/products/necklace-1.jpg", href: "/shop/necklaces" },
-    { name: "Bridal", image: "/images/editorial/bridal-hero.jpg", href: "/bridal" },
+    { name: 'Rings', image: '/images/products/ring-1.jpg', href: '/shop/rings' },
+    { name: 'Earrings', image: '/images/products/earring-1.jpg', href: '/shop/earrings' },
+    { name: 'Necklaces', image: '/images/products/necklace-1.jpg', href: '/shop/necklaces' },
+    { name: 'Bridal', image: '/images/editorial/bridal-hero.jpg', href: '/bridal' },
   ];
-  
-  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <section className="py-24 lg:py-40 bg-[var(--color-surface)] overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
-        
-        {/* Desktop View */}
-        <div className="hidden lg:grid lg:grid-cols-2 gap-16 items-center">
-          <div className="order-2 lg:order-1 flex flex-col space-y-10">
-            {collections.map((item, idx) => (
-              <div 
-                key={item.name} 
-                onMouseEnter={() => setActiveIndex(idx)}
-                className={`transition-all duration-500 cursor-pointer ${activeIndex === idx ? 'opacity-100 translate-x-4' : 'opacity-40 hover:opacity-70'}`}
-              >
-                <Link href={item.href} className="block">
-                  <h3 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-8xl text-[var(--color-obsidian)]">
-                    {item.name}
-                  </h3>
-                </Link>
-              </div>
+        <div className="collection-worlds__desktop hidden lg:grid lg:grid-cols-2 gap-16 items-center">
+          <nav aria-label="Jewellery collections" className="order-2 lg:order-1 flex flex-col space-y-10">
+            {collections.map((item, index) => (
+              <Link key={item.name} href={item.href} data-collection-index={index} className="collection-worlds__link block transition-opacity duration-300">
+                <h2 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-8xl text-[var(--color-obsidian)]">{item.name}</h2>
+              </Link>
             ))}
-          </div>
+          </nav>
           <div className="order-1 lg:order-2">
-            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-surface-alt)]">
-              {collections.map((item, idx) => (
-                <div 
-                  key={item.name}
-                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${activeIndex === idx ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
-                >
-                  <Image src={item.image} alt={item.name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <div className="collection-worlds__preview relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-surface-alt)]">
+              {collections.map((item, index) => (
+                <div key={item.name} data-collection-preview={index} className="collection-worlds__image absolute inset-0">
+                  <Image src={item.image} alt="" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Mobile View: Vertical Full-Width Cards */}
         <div className="flex flex-col gap-16 lg:hidden">
           <div className="mb-2">
             <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-4">Discover</p>
@@ -427,57 +343,16 @@ function CollectionWorlds() {
           {collections.map((item) => (
             <Link key={item.name} href={item.href} className="block group">
               <div className="relative aspect-[4/5] w-full overflow-hidden mb-6 bg-[var(--color-surface-alt)]">
-                <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-1000 group-hover:scale-105" sizes="100vw" />
+                <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="100vw" />
               </div>
               <div className="flex justify-between items-center border-b border-[var(--color-obsidian)] pb-4">
-                <h3 className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-obsidian)]">
-                  {item.name}
-                </h3>
+                <h3 className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-obsidian)]">{item.name}</h3>
                 <span className="text-[10px] tracking-[0.1em] uppercase text-[var(--color-champagne-dark)]">Explore</span>
               </div>
             </Link>
           ))}
         </div>
-
       </div>
     </section>
-  );
-}
-
-function AppointmentForm() {
-  const [submitted, setSubmitted] = useState(false);
-  
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <div className="text-center py-12">
-        <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-obsidian)] mb-2">Thank You</h3>
-        <p className="text-[var(--color-muted)] font-light">Our concierge will contact you shortly to confirm your appointment.</p>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-8">
-      <div className="space-y-6">
-        <div>
-          <input type="text" required placeholder="Full Name" className="w-full bg-transparent border-b border-[var(--color-border)] py-3 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light" />
-        </div>
-        <div>
-          <input type="tel" required placeholder="Phone Number" className="w-full bg-transparent border-b border-[var(--color-border)] py-3 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors placeholder:text-[var(--color-muted)] font-light" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <input type="date" className="w-full bg-transparent border-b border-[var(--color-border)] py-3 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none" />
-          <input type="time" className="w-full bg-transparent border-b border-[var(--color-border)] py-3 text-base md:text-sm text-[var(--color-obsidian)] focus:border-[var(--color-obsidian)] outline-none transition-colors font-light appearance-none" />
-        </div>
-      </div>
-      <button type="submit" className="w-full btn btn-primary text-xs tracking-[0.1em]">
-        Submit Request
-      </button>
-    </form>
   );
 }

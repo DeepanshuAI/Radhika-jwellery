@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import { Search as SearchIcon } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { searchProducts } from '@/data/products';
 import { categories } from '@/data/categories';
@@ -79,10 +78,7 @@ export default function SearchPage() {
 
         {/* Results */}
         {query.length >= 2 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+          <div
           >
             <div className="flex justify-between items-end border-b border-[var(--color-border)] pb-4 mb-12">
               <h2 className="font-[family-name:var(--font-display)] text-3xl text-[var(--color-obsidian)]">Results</h2>
@@ -105,7 +101,7 @@ export default function SearchPage() {
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
         )}
       </div>
     </div>

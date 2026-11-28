@@ -4,7 +4,6 @@ import { use } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, MessageCircle, Calendar, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { getProductBySlug, getFeaturedProducts } from '@/data/products';
 import { getCategoryBySlug } from '@/data/categories';
 import { getProductWhatsAppUrl } from '@/data/store-info';
@@ -14,11 +13,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { getBreadcrumbSchema, getProductSchema } from '@/lib/structured-data';
 import { safeJsonLd } from '@/lib/site-config';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
+
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
@@ -75,10 +70,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-24 items-start">
           
           {/* LEFT: Art Gallery Presentation */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+          <div
             className="lg:col-span-7 space-y-8"
           >
             <div className="relative aspect-[4/5] bg-[var(--color-surface-alt)] overflow-hidden">
@@ -106,11 +98,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                 ))}
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* RIGHT: Curatorial Info */}
-          <motion.div
-            {...fadeUp}
+          <div
             className="lg:col-span-5 lg:sticky lg:top-32 lg:py-10"
           >
             <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6">
@@ -184,7 +175,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               <MapPin size={12} /> Ask about in-store availability
             </div>
             
-          </motion.div>
+          </div>
         </div>
       </div>
 

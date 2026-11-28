@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { Heart, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { useWishlist } from '@/hooks/useWishlist';
 import { products } from '@/data/products';
 import { getProductWhatsAppUrl } from '@/data/store-info';
@@ -26,10 +25,7 @@ export default function WishlistPage() {
         </div>
 
         {wishlistProducts.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
+          <div
             className="text-center py-24 border-t border-[var(--color-border)]"
           >
             <Heart size={32} strokeWidth={1} className="mx-auto text-[var(--color-muted)] mb-8 opacity-50" />
@@ -42,7 +38,7 @@ export default function WishlistPage() {
             <Link href="/shop" className="text-xs tracking-[0.15em] uppercase text-[var(--color-obsidian)] border-b border-[var(--color-obsidian)] pb-1 hover:text-[var(--color-champagne-dark)] hover:border-[var(--color-champagne-dark)] transition-colors">
               Explore Collection
             </Link>
-          </motion.div>
+          </div>
         ) : (
           <div className="space-y-6">
             <div className="flex justify-between items-end border-b border-[var(--color-border)] pb-4 mb-8">
@@ -52,12 +48,9 @@ export default function WishlistPage() {
               </p>
             </div>
             
-            {wishlistProducts.map((product, i) => (
-              <motion.div
+            {wishlistProducts.map((product) => (
+              <div
                 key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
                 className="flex flex-col sm:flex-row gap-6 lg:gap-10 p-6 bg-[var(--color-surface)] border border-[var(--color-border)] items-center group"
               >
                 <Link href={`/jewellery/${product.slug}`} className="relative w-32 h-40 flex-shrink-0 overflow-hidden bg-[var(--color-surface-alt)]">
@@ -93,7 +86,7 @@ export default function WishlistPage() {
                     <Trash2 size={14} strokeWidth={1.5} /> Remove
                   </button>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

@@ -5,7 +5,6 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppFAB } from '@/components/WhatsAppFAB';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import NextTopLoader from 'nextjs-toploader';
 import { absoluteUrl, pageMetadata, safeJsonLd, siteOrigin } from '@/lib/site-config';
 
 const cormorant = Cormorant_Garamond({
@@ -61,17 +60,6 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <NextTopLoader 
-          color="#C6A15B" 
-          initialPosition={0.08} 
-          crawlSpeed={200} 
-          height={2} 
-          crawl={true} 
-          showSpinner={false} 
-          easing="ease" 
-          speed={200} 
-          shadow="0 0 10px #C6A15B,0 0 5px #C6A15B" 
-        />
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

@@ -1,7 +1,3 @@
-'use client';
-
-import { use } from 'react';
-import { motion } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { getProductsByCategory } from '@/data/products';
 import { getCategoryBySlug } from '@/data/categories';
@@ -9,14 +5,10 @@ import { getBreadcrumbSchema } from '@/lib/structured-data';
 import { safeJsonLd } from '@/lib/site-config';
 import Link from 'next/link';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
 
-export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
-  const { category } = use(params);
+
+export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+  const { category } = await params;
   const cat = getCategoryBySlug(category);
   const products = getProductsByCategory(category);
   const breadcrumbSchema = cat
@@ -44,24 +36,21 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
         
         <div className="text-center mb-16 lg:mb-24 max-w-3xl mx-auto">
-          <motion.p 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
+          <p
             className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
           >
             Curated Category
-          </motion.p>
-          <motion.h1 
-            {...fadeUp}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-5xl lg:text-7xl text-[var(--color-obsidian)] mb-6 leading-[1.1]"
           >
             {cat.name}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}
+          </h1>
+          <p
             className="text-[var(--color-muted)] font-light text-lg"
           >
             {cat.description}
-          </motion.p>
+          </p>
         </div>
 
         <div className="flex justify-end items-end border-b border-[var(--color-border)] pb-4 mb-12">

@@ -1,9 +1,5 @@
-'use client';
-
-import { use } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ProductCard } from '@/components/ProductCard';
 import { getCollectionBySlug } from '@/data/collections';
 import { getProductsByCollection } from '@/data/products';
@@ -11,8 +7,8 @@ import { getBreadcrumbSchema } from '@/lib/structured-data';
 import { safeJsonLd } from '@/lib/site-config';
 
 
-export default function CollectionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params);
+export default async function CollectionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const collection = getCollectionBySlug(slug);
   const products = getProductsByCollection(slug);
   const breadcrumbSchema = collection
@@ -39,41 +35,29 @@ export default function CollectionDetailPage({ params }: { params: Promise<{ slu
       {breadcrumbSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />}
       {/* Cinematic Hero */}
       <section className="relative h-[80svh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        <motion.div 
-          initial={{ scale: 1.05 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+        <div
           className="absolute inset-0"
         >
           <Image src={collection.image} alt={collection.name} fill className="object-cover" priority sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-obsidian)]/80 via-[var(--color-obsidian)]/30 to-transparent" />
-        </motion.div>
+        </div>
         
         <div className="relative z-10 w-full px-6 flex flex-col items-center text-center mt-32">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
+          <p
             className="text-[10px] tracking-[0.3em] uppercase text-[var(--color-champagne)] mb-8"
           >
             {collection.tagline}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-9xl text-white tracking-tight leading-[1]"
           >
             {collection.name}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
+          </h1>
+          <p
             className="mt-8 text-[var(--color-neutral)] max-w-xl font-light text-lg mx-auto leading-relaxed"
           >
             {collection.description}
-          </motion.p>
+          </p>
         </div>
       </section>
 

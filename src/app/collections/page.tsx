@@ -1,15 +1,8 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { collections } from '@/data/collections';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
+
 
 export default function CollectionsPage() {
   return (
@@ -18,29 +11,23 @@ export default function CollectionsPage() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-32">
-          <motion.p 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
+          <p
             className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-6"
           >
             The Worlds
-          </motion.p>
-          <motion.h1 
-            {...fadeUp}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-5xl md:text-6xl lg:text-7xl text-[var(--color-obsidian)] leading-[1.1]"
           >
             Curated edits for<br/>every <span className="italic text-[var(--color-champagne-dark)]">occasion.</span>
-          </motion.h1>
+          </h1>
         </div>
 
         {/* Collections List */}
         <div className="space-y-16 lg:space-y-32">
           {collections.map((col, i) => (
-            <motion.div
+            <div
               key={col.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
               className="group"
             >
               <Link href={col.slug === 'bridal' ? '/bridal' : `/collections/${col.slug}`} className="grid lg:grid-cols-2 gap-8 lg:gap-0 items-center">
@@ -69,7 +56,7 @@ export default function CollectionsPage() {
                 </div>
                 
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

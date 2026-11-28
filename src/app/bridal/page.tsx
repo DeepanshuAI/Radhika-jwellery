@@ -1,18 +1,9 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-
 import { getProductsByCollection } from '@/data/products';
 import { getWhatsAppUrl } from '@/data/store-info';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 1, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
-};
+
 
 export default function BridalPage() {
   const bridalProducts = getProductsByCollection('bridal');
@@ -21,10 +12,7 @@ export default function BridalPage() {
     <div className="bg-[var(--color-obsidian)] text-[var(--color-ivory)] overflow-hidden">
       {/* 1. CINEMATIC BRIDAL HERO */}
       <section className="relative h-[100svh] min-h-[700px] flex items-center justify-center overflow-hidden">
-        <motion.div 
-          initial={{ scale: 1.05 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+        <div
           className="absolute inset-0"
         >
           <Image 
@@ -35,46 +23,36 @@ export default function BridalPage() {
             priority 
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-obsidian)]/70 via-transparent to-[var(--color-obsidian)]" />
-        </motion.div>
+        </div>
         
         <div className="relative z-10 w-full px-6 flex flex-col items-center text-center mt-20">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
+          <p
             className="text-[10px] tracking-[0.3em] uppercase text-[var(--color-champagne)] mb-8"
           >
             The Bridal Edit
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] }}
+          </p>
+          <h1
             className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-9xl text-white tracking-tight leading-[1]"
           >
             For the beginning<br/>
             <span className="italic text-[var(--color-champagne-light)] tracking-normal">of forever.</span>
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
+          </h1>
+          <div
             className="mt-16"
           >
             <div className="w-px h-16 bg-gradient-to-b from-[var(--color-champagne)] to-transparent mx-auto" />
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* 2. THE EMOTION */}
       <section className="py-32 lg:py-48 px-6 md:px-10 lg:px-16">
         <div className="max-w-[900px] mx-auto text-center">
-          <motion.p 
-            {...fadeUp}
+          <p
             className="font-[family-name:var(--font-display)] text-3xl md:text-4xl lg:text-5xl leading-[1.3] text-[var(--color-ivory)]"
           >
             Your wedding day is a tapestry of moments. Our bridal jewellery is designed to be the golden thread running through them all.
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -82,37 +60,25 @@ export default function BridalPage() {
       <section className="pb-32 px-6 md:px-10 lg:px-16">
         <div className="max-w-[1600px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10">
-            <motion.div 
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2 }}
+            <div
               className="lg:col-span-7 relative aspect-[4/5] bg-[var(--color-charcoal)] overflow-hidden"
             >
               <Image src="/images/products/necklace-1.jpg" alt="Bridal Detail" fill className="object-cover" />
-            </motion.div>
+            </div>
             <div className="lg:col-span-5 grid grid-rows-2 gap-6 lg:gap-10">
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.2 }}
+              <div
                 className="relative bg-[var(--color-charcoal)] overflow-hidden flex flex-col justify-center p-12 lg:p-16"
               >
                 <h3 className="font-[family-name:var(--font-display)] text-4xl mb-6 text-[var(--color-champagne-light)]">Traditional Details, Contemporary Styling</h3>
                 <p className="text-[var(--color-neutral)] font-light opacity-80 leading-relaxed">
                   We blend centuries-old Indian craftsmanship with modern sensibilities, ensuring your bridal jewellery feels both timeless and uniquely yours.
                 </p>
-              </motion.div>
-              <motion.div 
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.4 }}
+              </div>
+              <div
                 className="relative bg-[var(--color-charcoal)] overflow-hidden"
               >
                 <Image src="/images/products/ring-1.jpg" alt="Craftsmanship" fill className="object-cover" />
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -121,21 +87,17 @@ export default function BridalPage() {
       {/* 4. THE BRIDAL COLLECTION */}
       <section className="py-24 lg:py-32 bg-[var(--color-ivory)] text-[var(--color-obsidian)]">
         <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16">
-          <motion.div {...fadeUp} className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-[var(--color-obsidian)] pb-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-[var(--color-obsidian)] pb-8">
             <div>
               <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne-dark)] mb-4">The Collection</p>
               <h2 className="font-[family-name:var(--font-display)] text-4xl lg:text-6xl text-[var(--color-obsidian)]">Bridal Masterpieces</h2>
             </div>
-          </motion.div>
+          </div>
           
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 lg:gap-x-8 lg:gap-y-16">
-            {bridalProducts.map((product, i) => (
-              <motion.div
+            {bridalProducts.map((product) => (
+              <div
                 key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.8, delay: i * 0.1 }}
                 className="group"
               >
                 <Link href={`/jewellery/${product.slug}`} className="block">
@@ -154,7 +116,7 @@ export default function BridalPage() {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -162,7 +124,7 @@ export default function BridalPage() {
 
       {/* 5. CONSULTATION */}
       <section className="py-32 lg:py-48 px-6 md:px-10 lg:px-16 bg-[var(--color-obsidian)] text-center">
-        <motion.div {...fadeUp} className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-champagne)] mb-8">Personal Consultation</p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl leading-[1.2] mb-8 text-[var(--color-ivory)]">
             Let us help you curate your perfect bridal trousseau.
@@ -178,7 +140,7 @@ export default function BridalPage() {
               WhatsApp Concierge
             </a>
           </div>
-        </motion.div>
+        </div>
       </section>
     </div>
   );
